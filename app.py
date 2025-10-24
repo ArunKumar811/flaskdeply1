@@ -58,7 +58,6 @@ with app.app_context():
 
 
 # --- Routes ---
-
 @app.route('/')
 def index():
     return render_template('index.html')
@@ -173,7 +172,6 @@ def apply_job():
     job_title = request.form.get('job_title')
     company = request.form.get('company')
 
-    # Prevent duplicate applications
     existing = JobApplication.query.filter_by(user_id=current_user.id, job_title=job_title, company=company).first()
     if existing:
         flash(f'You already applied for "{job_title}" at {company}.', 'warning')
@@ -197,7 +195,5 @@ def applications():
 
 # ---------- Run ----------
 if __name__ == '__main__':
-    app.run(debug=True)
-
-
-
+    port = int(os.environ.get("PORT", 5000))
+    app.run(host="0.0.0.0", port=port)
